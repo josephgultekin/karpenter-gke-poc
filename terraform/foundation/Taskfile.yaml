@@ -1,0 +1,36 @@
+version: "3"
+
+vars:
+  OPERATOR_IP:
+    sh: curl -s https://ifconfig.me
+
+tasks:
+  init:
+    cmds:
+      - terraform init
+    desc: Initialize the foundation Terraform stack
+
+  fmt:
+    cmds:
+      - terraform fmt -recursive
+    desc: Format Terraform files
+
+  validate:
+    cmds:
+      - terraform validate
+    desc: Validate the foundation Terraform stack
+
+  plan:
+    cmds:
+      - terraform plan -var="operator_ip={{.OPERATOR_IP}}"
+    desc: Plan the foundation stack (VPC, subnets, firewall rules, APIs)
+
+  apply:
+    cmds:
+      - terraform apply -var="operator_ip={{.OPERATOR_IP}}"
+    desc: Apply the foundation stack
+
+  destroy:
+    cmds:
+      - terraform destroy -var="operator_ip={{.OPERATOR_IP}}"
+    desc: Destroy the foundation stack (only once gke-standard and kubeadm-gce are destroyed first)

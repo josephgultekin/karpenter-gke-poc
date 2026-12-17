@@ -1,0 +1,41 @@
+version: "3"
+
+includes:
+  foundation:
+    taskfile: ./terraform/foundation/Taskfile.yaml
+    dir: ./terraform/foundation
+  gke:
+    taskfile: ./terraform/gke-standard/Taskfile.yaml
+    dir: ./terraform/gke-standard
+  kubeadm:
+    taskfile: ./terraform/kubeadm-gce/Taskfile.yaml
+    dir: ./terraform/kubeadm-gce
+
+tasks:
+  gcp:auth:
+    cmds:
+      - gcloud auth login
+      - gcloud auth application-default login
+    desc: Authenticate the gcloud CLI (run this yourself, interactively -- it opens a browser)
+
+  cost:reminder:
+    cmds:
+      - echo "--- GKE clusters ---"
+      - gcloud container clusters list --format="table(name,zone,status,currentNodeCount)"
+      - echo "--- Compute instances ---"
+      - gcloud compute instances list --format="table(name,zone,machineType,status,scheduling.preemptible)"
+      - echo "--- Forwarding rules / load balancers (easy to forget, billed hourly) ---"
+      - gcloud compute forwarding-rules list --format="table(name,region,IPAddress,target)"
+    desc: List everything currently running/billable in this project
+
+  up:all:
+    cmds:
+      - task: foundation:apply
+      - task: gke:apply
+      - task: kubeadm:apply
+    desc: Apply all three Terraform stacks in dependency order
+
+  down:all:
+    cmds:
+      - ./scripts/teardown-all.sh
+    desc: Destroy all three Terraform stacks in reverse dependency order

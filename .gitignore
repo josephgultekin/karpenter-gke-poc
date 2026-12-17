@@ -1,0 +1,19 @@
+# Terraform
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/terraform.tfvars
+**/*.tfplan
+**/.terraform.tfstate.lock.info
+
+# Devbox
+.devbox/
+
+# Kubeconfig / SSH material pulled down from the kubeadm VMs
+kubeconfig*
+*.kubeconfig
+admin.conf
+*.pem
+
+# OS
+.DS_Store

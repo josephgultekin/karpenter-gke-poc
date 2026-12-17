@@ -1,0 +1,45 @@
+version: "3"
+
+vars:
+  ZONE: us-central1-a
+
+tasks:
+  init:
+    cmds:
+      - terraform init
+    desc: Initialize the kubeadm-gce Terraform stack
+
+  fmt:
+    cmds:
+      - terraform fmt -recursive
+    desc: Format Terraform files
+
+  validate:
+    cmds:
+      - terraform validate
+    desc: Validate the kubeadm-gce Terraform stack
+
+  plan:
+    cmds:
+      - terraform plan
+    desc: Plan the kubeadm VMs
+
+  apply:
+    cmds:
+      - terraform apply
+    desc: Apply the kubeadm VMs (requires foundation to be applied first)
+
+  destroy:
+    cmds:
+      - terraform destroy
+    desc: Destroy the kubeadm VMs
+
+  ssh-cp:
+    cmds:
+      - $(terraform output -raw ssh_control_plane_command)
+    desc: SSH into the control-plane VM
+
+  ssh-worker:
+    cmds:
+      - gcloud compute ssh "{{.CLI_ARGS}}" --zone "{{.ZONE}}"
+    desc: "SSH into a worker VM by name, e.g. `task ssh-worker -- karpenter-gke-poc-worker-0` (see `terraform output ssh_worker_commands` for exact names)"

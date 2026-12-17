@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.10.7/.schema/devbox.schema.json",
+  "packages": [
+    "go-task@latest",
+    "gum@latest",
+    "jq@latest",
+    "k9s@latest",
+    "kubectl@latest",
+    "kubectx@latest",
+    "kubernetes-helm@latest",
+    "kustomize@latest",
+    "path:gcloud#google-cloud-sdk",
+    "yq-go@latest"
+  ],
+  "shell": {
+    "scripts": {
+      "test": ["echo \"Error: no test specified\" && exit 1"]
+    }
+  }
+}

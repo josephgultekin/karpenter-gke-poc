@@ -1,0 +1,46 @@
+version: "3"
+
+vars:
+  OPERATOR_IP:
+    sh: curl -s https://ifconfig.me
+
+tasks:
+  init:
+    cmds:
+      - terraform init
+    desc: Initialize the gke-standard Terraform stack
+
+  fmt:
+    cmds:
+      - terraform fmt -recursive
+    desc: Format Terraform files
+
+  validate:
+    cmds:
+      - terraform validate
+    desc: Validate the gke-standard Terraform stack
+
+  plan:
+    cmds:
+      - terraform plan -var="operator_ip={{.OPERATOR_IP}}"
+    desc: Plan the GKE Standard cluster
+
+  apply:
+    cmds:
+      - terraform apply -var="operator_ip={{.OPERATOR_IP}}"
+    desc: Apply the GKE Standard cluster (requires foundation to be applied first)
+
+  destroy:
+    cmds:
+      - terraform destroy -var="operator_ip={{.OPERATOR_IP}}"
+    desc: Destroy the GKE Standard cluster
+
+  creds:
+    cmds:
+      - gcloud container clusters get-credentials $(terraform output -raw cluster_name) --zone $(terraform output -raw cluster_zone)
+    desc: Fetch kubectl credentials for the GKE Standard cluster
+
+  nodes:
+    cmds:
+      - kubectl get nodes -o wide
+    desc: "Show nodes (run `task creds` first to point kubectl at this cluster)"
